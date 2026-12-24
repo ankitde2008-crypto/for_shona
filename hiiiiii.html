@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>For my Shona</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A Christmas greeting page for someone you love. Tap the baubles on a tree to read small notes one by one. Night-sky design with falling snow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&family=Nunito:wght@400;700&display=swap">
+<style>
+/* layout: greeting, tree of baubles, one note card under it, closing line */
+:root{--night:#101b3d;--snow:#f4f6ff;--pine:#1f6b52;--berry:#d9405a;--gold:#ffcf6b;--sky:#7fb7ff;color-scheme:dark}
+body{background:var(--night);color:var(--snow);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.6;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:420px;margin:auto;padding-block:36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 2.4rem/1.15 Fraunces,Georgia,serif;margin:0 0 8px}
+p{margin:0}
+.tree{position:relative;margin:24px auto 0;width:100%;max-width:320px;aspect-ratio:320/360}
+.tree svg{width:100%;height:100%;display:block}
+.tree button{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid var(--snow);background:var(--c);cursor:pointer;box-shadow:0 0 16px var(--c);font:700 15px Nunito,sans-serif;color:var(--night)}
+.tree button[aria-pressed=true]{background:var(--snow)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+#note{margin-top:18px;min-height:7.5em;display:grid;place-content:center;padding:18px;border:1px dashed var(--gold);border-radius:14px;font:italic 1.2rem/1.5 Fraunces,Georgia,serif}
+#count{margin-top:10px;color:var(--gold);font-size:.9rem}
+</style>
+<canvas id="snowfall" aria-hidden="true"></canvas>
+<main>
+<h1>Merry Christmas,<br>Shona</h1>
+<p>Namrata, I hung six little notes on this tree for you. Tap a bauble.</p>
+<div class="tree" id="tree">
+<svg viewBox="0 0 320 360" aria-hidden="true">
+<path d="M160 30 250 140H215L280 232H240L305 320H15L80 232H40L105 140H70Z" fill="#1f6b52"/>
+<rect x="142" y="320" width="36" height="36" fill="#7a4a2e"/>
+<path d="m160 4 8 18 20 2-15 13 5 19-18-10-18 10 5-19-15-13 20-2Z" fill="#ffcf6b"/>
+</svg>
+</div>
+<div id="note" aria-live="polite">Your first note is waiting.</div>
+<p id="count">0 of 6 opened</p>
+</main>
+<script>
+const notes=["Shona, just being with you is one of my favourite memories.","I enjoy your company. Time with you feels good in a simple way.","When we hold hands, I don't want to be anywhere else.","We don't need a big plan. You next to me is enough.","I want many more moments of your hand in mine.","Merry Christmas, Namrata. I love you. Yours, Ankit"];
+const spots=[[160,92],[125,170],[200,190],[95,262],[165,248],[232,285]],cols=["#d9405a","#ffcf6b","#7fb7ff","#ffcf6b","#d9405a","#7fb7ff"],seen=new Set();
+spots.forEach(([x,y],i)=>{const b=document.createElement('button');b.textContent=i+1;b.style.cssText=`left:${x/3.2}%;top:${y/3.6}%;--c:${cols[i]}`;b.setAttribute('aria-pressed','false');b.onclick=()=>{seen.add(i);b.setAttribute('aria-pressed','true');document.getElementById('note').textContent=notes[i];document.getElementById('count').textContent=seen.size==6?'All six opened. Now come and tell me your favourite.':seen.size+' of 6 opened'};document.getElementById('tree').appendChild(b)});
+const c=document.getElementById('snowfall'),g=c.getContext('2d');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const f=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+1}));
+(function draw(){if(c.width!==c.clientWidth||c.height!==c.clientHeight){c.width=c.clientWidth;c.height=c.clientHeight}g.clearRect(0,0,c.width,c.height);g.fillStyle='rgba(244,246,255,.7)';for(const p of f){p.y=(p.y+p.r*.0006)%1;g.beginPath();g.arc(p.x*c.width,p.y*c.height,p.r,0,7);g.fill()}requestAnimationFrame(draw)})();
+}
+</script>
